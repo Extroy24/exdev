@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WebDev Pro - รับทำเว็บไซต์ & กราฟิก</title>
+    <title>EXDEV - รับทำเว็บไซต์ & กราฟิก</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="logo.png" type="logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -24,9 +25,12 @@
                         }
                     },
                     animation: {
-                        'blob': 'blob 7s infinite',
+                        'blob': 'blob 10s infinite',
                         'float': 'float 6s ease-in-out infinite',
-                        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'tilt': 'tilt 10s infinite linear',
+                        'spin-slow': 'spin 15s linear infinite',
+                        'glow-pulse': 'glow-pulse 2s infinite',
                     },
                     keyframes: {
                         blob: {
@@ -39,9 +43,14 @@
                             '0%, 100%': { transform: 'translateY(0)' },
                             '50%': { transform: 'translateY(-20px)' },
                         },
-                        'pulse-glow': {
-                            '0%, 100%': { opacity: 1, boxShadow: '0 0 20px #a855f7' },
-                            '50%': { opacity: .8, boxShadow: '0 0 10px #7c3aed' },
+                        tilt: {
+                            '0%, 50%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(1deg)' },
+                            '75%': { transform: 'rotate(-1deg)' },
+                        },
+                        'glow-pulse': {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(234, 179, 8, 0.5), inset 0 0 10px rgba(234, 179, 8, 0.2)' },
+                            '50%': { boxShadow: '0 0 40px rgba(234, 179, 8, 0.8), inset 0 0 20px rgba(234, 179, 8, 0.4)' },
                         }
                     }
                 }
@@ -52,125 +61,169 @@
         body {
             background-color: #050505;
             overflow-x: hidden;
+            touch-action: manipulation;
         }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f0f0f; }
+        ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 4px; }
+
         .bg-grid {
             background-size: 50px 50px;
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
         }
+        
+        /* Glass Card Styles */
         .glass-card {
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
         }
         .glass-card:hover {
             border-color: rgba(168, 85, 247, 0.5);
             box-shadow: 0 0 30px rgba(124, 58, 237, 0.2);
         }
+
         .text-gradient {
             background: linear-gradient(to right, #c084fc, #e879f9, #ffffff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .btn-neon {
-            position: relative;
-            z-index: 1;
-            overflow: hidden;
-            transition: 0.3s;
+
+        /* Golden Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(to bottom, #fffbeb, #fbbf24, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(251, 191, 36, 0.4);
         }
-        .btn-neon::before {
+
+        /* Typewriter Cursor */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #c084fc;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* --- THE GOLDEN CARD CSS --- */
+        .price-card-wrapper {
+            position: relative;
+        }
+        .price-card-wrapper::before, .price-card-wrapper::after {
             content: '';
             position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: 0.5s;
+            inset: -4px;
+            background: linear-gradient(45deg, #fbbf24, #d97706, #7c3aed, #2563eb, #fbbf24);
+            background-size: 400%;
+            z-index: -1;
+            animation: border-animate 20s linear infinite;
+            border-radius: 24px;
+            filter: blur(20px);
+            opacity: 0.8;
         }
-        .btn-neon:hover::before {
-            left: 100%;
+        @keyframes border-animate {
+            0% { background-position: 0 0; }
+            50% { background-position: 400% 0; }
+            100% { background-position: 0 0; }
         }
-        .btn-neon:hover {
-            box-shadow: 0 0 20px #7c3aed;
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle-anim 2s infinite;
         }
-        .social-btn:hover {
-            transform: translateY(-5px);
+        @keyframes sparkle-anim {
+            0%, 100% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Mouse Spotlight (Desktop) */
+        @media (min-width: 768px) {
+            #spotlight {
+                position: fixed;
+                top: 0; left: 0;
+                width: 400px; height: 400px;
+                background: radial-gradient(circle, rgba(124, 58, 237, 0.15), transparent 70%);
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 1;
+                mix-blend-mode: screen;
+            }
         }
     </style>
 </head>
 <body class="text-white antialiased">
 
+    <div id="spotlight"></div>
+
     <div class="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
-        <div class="absolute w-full h-full bg-grid opacity-20"></div>
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob"></div>
-        <div class="absolute top-0 right-1/4 w-96 h-96 bg-blue-900 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob animation-delay-2000"></div>
+        <div class="absolute w-full h-full bg-grid opacity-30"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-screen filter blur-[128px] opacity-20 animate-blob"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-900 rounded-full mix-blend-screen filter blur-[128px] opacity-20 animate-blob animation-delay-2000"></div>
+        
+        <div class="absolute top-20 left-10 text-white/5 text-6xl font-mono animate-float rotate-12">&lt;/&gt;</div>
+        <div class="absolute bottom-40 right-10 text-white/5 text-8xl font-mono animate-float-delayed -rotate-12">{ }</div>
     </div>
 
-    <nav class="fixed w-full z-50 bg-black/50 backdrop-blur-lg border-b border-white/10 transition-all duration-300" id="navbar">
+    <nav class="fixed w-full z-50 bg-black/70 backdrop-blur-xl border-b border-white/5 transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <div class="text-2xl font-bold tracking-wider flex items-center gap-2">
                     <span class="text-purple-500">&lt;/&gt;</span> EX<span class="text-white">DEV</span>.
                 </div>
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="#services" class="hover:text-purple-400 transition">บริการ</a>
-                    <a href="#portfolio" class="hover:text-purple-400 transition">ผลงาน</a>
-                    <a href="#contact" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 transition shadow-lg shadow-purple-900/50 btn-neon">
-                        ติดต่อเรา
+                    <a href="#services" class="hover:text-purple-400 transition text-sm uppercase tracking-widest">Services</a>
+                    <a href="#portfolio" class="hover:text-purple-400 transition text-sm uppercase tracking-widest">Portfolio</a>
+                    <a href="#contact" class="px-6 py-2.5 rounded-full border border-purple-500/50 hover:bg-purple-600 hover:border-purple-400 transition shadow-[0_0_15px_rgba(168,85,247,0.3)]">
+                        Contact Us
                     </a>
+                </div>
+                <div class="md:hidden text-white text-xl">
+                    <i class="fa-solid fa-bars"></i>
                 </div>
             </div>
         </div>
     </nav>
 
-    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <section class="relative pt-32 pb-12 md:pt-40 md:pb-20 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid md:grid-cols-2 gap-12 items-center">
             
-            <div data-aos="fade-right" data-aos-duration="1000">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-purple-500 bg-purple-900/30 text-white font-bold mb-6 animate-pulse-glow">
-                    <span class="bg-red-500 text-white text-xs px-2 py-0.5 rounded">HOT</span>
-                    สร้างเว็บไซต์ เริ่มต้นเพียง 2,000.- 🚀
+            <div data-aos="fade-right" data-aos-duration="1000" class="relative z-10 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/30 bg-purple-900/10 text-purple-400 text-xs font-mono mb-6">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Available for work
                 </div>
 
                 <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
                     เว็บไซต์คุณภาพสูง <br>
-                    ด้วยพลังของ <span class="text-gradient">Code</span>
+                    ด้วยพลังของ <br>
+                    <span id="typewriter" class="text-gradient"></span><span class="typewriter-cursor">&nbsp;</span>
                 </h1>
-                <p class="text-gray-400 text-lg mb-8 max-w-lg leading-relaxed">
-                    รับเขียนเว็บไซต์ด้วย HTML, CSS, PHP ออกแบบ UX/UI ให้ใช้งานง่าย และรับทำกราฟิกครบวงจร ตอบโจทย์ทุกความต้องการทางธุรกิจ
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#contact" class="px-8 py-4 bg-white text-black font-bold rounded-lg hover:bg-purple-50 transition transform hover:-translate-y-1 shadow-[0_0_20px_rgba(255,255,255,0.3)] text-center">
-                        สอบถามราคา
-                    </a>
-                    <a href="#portfolio" class="px-8 py-4 border border-white/20 rounded-lg font-bold hover:bg-white/10 hover:border-purple-500 transition flex items-center justify-center gap-2 group">
-                        ดูผลงาน <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
-                    </a>
-                </div>
                 
-                <div class="mt-12 flex items-center gap-8 text-gray-500">
-                    <div class="flex flex-col items-center gap-1 group cursor-pointer">
-                        <i class="fa-brands fa-html5 text-3xl group-hover:text-[#E34F26] transition duration-300"></i>
-                        <span class="text-xs opacity-0 group-hover:opacity-100 transition">HTML5</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-1 group cursor-pointer">
-                        <i class="fa-brands fa-css3-alt text-3xl group-hover:text-[#1572B6] transition duration-300"></i>
-                        <span class="text-xs opacity-0 group-hover:opacity-100 transition">CSS3</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-1 group cursor-pointer">
-                        <i class="fa-brands fa-js text-3xl group-hover:text-[#F7DF1E] transition duration-300"></i>
-                        <span class="text-xs opacity-0 group-hover:opacity-100 transition">JS</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-1 group cursor-pointer">
-                        <i class="fa-brands fa-php text-3xl group-hover:text-[#777BB4] transition duration-300"></i>
-                        <span class="text-xs opacity-0 group-hover:opacity-100 transition">PHP</span>
-                    </div>
+                <p class="text-gray-400 text-lg mb-8 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                    รับเขียนเว็บไซต์ด้วย HTML, CSS, PHP ออกแบบ UX/UI ให้ใช้งานง่าย และรับทำกราฟิกครบวงจร ตอบโจทย์ทุกความต้องการ
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#special-offer" class="px-8 py-4 bg-white text-black font-bold rounded-lg hover:bg-purple-50 transition transform hover:-translate-y-1 shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                        ดูราคาโปรโมชั่น <i class="fa-solid fa-arrow-down ml-2"></i>
+                    </a>
+                    <a href="#portfolio" class="px-8 py-4 border border-white/20 rounded-lg font-bold hover:bg-white/10 hover:border-purple-500 transition">
+                        ดูผลงาน
+                    </a>
                 </div>
             </div>
 
-            <div class="relative hidden md:block" data-aos="fade-left" data-aos-duration="1200">
+            <div class="relative hidden md:block perspective-1000" data-aos="fade-left" data-aos-duration="1200">
                 <div class="relative z-10 animate-float">
-                    <div class="glass-card rounded-2xl p-6 transform rotate-6 translate-x-4 translate-y-4 opacity-60 absolute inset-0 z-0"></div>
-                    <div class="glass-card rounded-2xl p-1 overflow-hidden relative z-10 bg-[#1e1e1e]/90 border-t border-white/20">
+                    <div class="glass-card rounded-2xl p-1 overflow-hidden relative z-10 bg-[#1e1e1e]/90 border-t border-white/20 shadow-2xl transform rotate-3 hover:rotate-0 transition duration-500">
                          <div class="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/5">
                             <div class="w-3 h-3 rounded-full bg-red-500"></div>
                             <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
@@ -182,145 +235,252 @@
                                 <p><span class="text-[#777BB4]">&lt;?php</span></p>
                                 <p><span class="text-pink-500">class</span> <span class="text-yellow-300">WebAgency</span> {</p>
                                 <p class="pl-4"><span class="text-pink-500">public</span> <span class="text-blue-400">$service</span> = [</p>
-                                <p class="pl-8"><span class="text-green-400">'EX DEV'</span>, <span class="text-green-400">'UX/UI'</span>,</p>
-                                <p class="pl-8"><span class="text-green-400">'Graphic Design'</span></p>
+                                <p class="pl-8"><span class="text-green-400">'Modern Web'</span>, <span class="text-green-400">'Responsive'</span></p>
                                 <p class="pl-4">];</p>
-                                <br>
-                                <p class="pl-4"><span class="text-pink-500">public function</span> <span class="text-blue-400">price</span>() {</p>
-                                <p class="pl-8"><span class="text-pink-500">return</span> <span class="text-green-400">"Start 2,000 THB"</span>;</p>
+                                <p class="pl-4"><span class="text-pink-500">public function</span> <span class="text-blue-400">create</span>() {</p>
+                                <p class="pl-8"><span class="text-pink-500">return</span> <span class="text-green-400">"Success!"</span>;</p>
                                 <p class="pl-4">}</p>
                                 <p>}</p>
                                 <p><span class="text-[#777BB4]">?&gt;</span></p>
                             </div>
                          </div>
                     </div>
-                    <div class="absolute -bottom-6 -left-6 glass-card px-5 py-3 rounded-xl flex items-center gap-3 animate-bounce shadow-xl shadow-purple-900/30" style="animation-duration: 3s;">
-                        <div class="bg-indigo-500/20 p-2 rounded-lg text-indigo-400">
-                            <i class="fa-solid fa-tag"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs text-gray-400">Promotion</div>
-                            <div class="font-bold text-white text-sm">Start 2,000.-</div>
-                        </div>
-                    </div>
                 </div>
             </div>
+
         </div>
     </section>
 
-    <section id="services" class="py-24 relative">
+    <section id="special-offer" class="py-16 relative bg-gradient-to-b from-transparent to-black/40">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center">
+                
+                <h2 class="text-3xl md:text-5xl font-bold mb-12 text-center" data-aos="fade-up">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600">ข้อเสนอสุดพิเศษ</span> สำหรับคุณ
+                </h2>
+
+                <div class="relative group cursor-pointer w-full max-w-sm perspective-1000" data-aos="zoom-in" data-aos-duration="1000">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-yellow-400 to-orange-600 rounded-3xl blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                    
+                    <div class="relative price-card-wrapper rounded-3xl p-[2px] bg-black tilt-card">
+                            <div class="bg-black/90 rounded-[22px] p-8 md:p-10 relative overflow-hidden backdrop-blur-xl border border-white/10 flex flex-col items-center justify-center text-center shadow-2xl">
+                            
+                            <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_0%,rgba(251,191,36,0.15),transparent_70%)]"></div>
+                            <div class="sparkle top-4 left-4 w-1 h-1"></div>
+                            <div class="sparkle bottom-8 right-8 w-2 h-2" style="animation-delay: 1s;"></div>
+                            <div class="sparkle top-1/2 right-4 w-1 h-1" style="animation-delay: 1.5s;"></div>
+
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 text-xs font-bold tracking-widest uppercase mb-4 animate-pulse">
+                                <i class="fa-solid fa-crown"></i> Premium Start
+                            </div>
+
+                            <div class="relative z-10 mb-2">
+                                <span class="block text-gray-400 text-sm font-light mb-1">สร้างเว็บไซต์ เริ่มต้นเพียง</span>
+                                <h2 class="text-7xl md:text-8xl font-bold font-mono tracking-tighter text-gold-gradient scale-100 group-hover:scale-110 transition-transform duration-500">
+                                    1,000
+                                </h2>
+                            </div>
+                            <div class="text-2xl text-yellow-500 font-bold mb-6">บาท</div>
+
+                            <div class="w-full space-y-3 border-t border-white/10 pt-6">
+                                <div class="flex items-center justify-between text-sm text-gray-300">
+                                    <span><i class="fa-solid fa-check text-green-500 mr-2"></i>เว็บไซต์ 1 หน้า (One Page)</span>
+                                    <span class="opacity-50 text-xs">Modern UI</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm text-gray-300">
+                                    <span><i class="fa-solid fa-check text-green-500 mr-2"></i>รองรับมือถือ 100%</span>
+                                    <span class="opacity-50 text-xs">Responsive</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm text-gray-300">
+                                    <span><i class="fa-solid fa-check text-green-500 mr-2"></i>บริการหลังการขาย</span>
+                                    <span class="opacity-50 text-xs">1 เดือน</span>
+                                </div>
+                            </div>
+
+                            <a href="#contact" class="mt-8 w-full py-3 rounded-lg bg-gradient-to-r from-yellow-500 to-orange-500 text-black font-bold shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:scale-[1.02] transition-all">
+                                จองคิวเลย!
+                            </a>
+
+                            </div>
+                    </div>
+                </div>
+                </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 relative bg-black/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16" data-aos="fade-up">
-                <span class="text-purple-500 font-bold tracking-wider uppercase text-sm">Our Expertise</span>
-                <h2 class="text-4xl md:text-5xl font-bold mt-2 mb-4">บริการของเรา</h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-transparent mx-auto rounded-full"></div>
+                <span class="text-purple-400 font-mono text-sm tracking-widest uppercase">What we do</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">บริการครบวงจร</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="glass-card p-8 rounded-2xl group transition-all duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="0">
-                    <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center mb-6 text-blue-400 text-2xl group-hover:bg-blue-600 group-hover:text-white transition-all">
-                        <i class="fa-brands fa-php"></i>
+                <div class="glass-card p-8 rounded-2xl group hover:-translate-y-2" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-14 h-14 bg-purple-600/20 rounded-xl flex items-center justify-center text-purple-400 text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-laptop-code"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Web Development</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">รับทำเว็บไซต์ เขียนโค้ด HTML CSS JS PHP ระบบหลังบ้านใช้งานง่าย รองรับ ทุกขนาดจอ</p>
+                    <h3 class="text-xl font-bold mb-3">Web Design</h3>
+                    <p class="text-gray-400 text-sm">รับทำเว็บไซต์บริษัท เว็บขายของ ออกแบบให้สวยงาม ทันสมัย รองรับ SEO</p>
                 </div>
-                
-                <div class="glass-card p-8 rounded-2xl group transition-all duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
-                    <div class="w-14 h-14 bg-purple-900/30 rounded-xl flex items-center justify-center mb-6 text-purple-400 text-2xl group-hover:bg-purple-600 group-hover:text-white transition-all">
-                        <i class="fa-solid fa-layer-group"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">UX / UI Design</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">ออกแบบหน้าตาเว็บไซต์และแอปพลิเคชัน เน้นความสวยงาม ใช้งานง่าย เข้าใจพฤติกรรมผู้ใช้</p>
-                </div>
-
-                <div class="glass-card p-8 rounded-2xl group transition-all duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-14 h-14 bg-pink-900/30 rounded-xl flex items-center justify-center mb-6 text-pink-400 text-2xl group-hover:bg-pink-600 group-hover:text-white transition-all">
+                <div class="glass-card p-8 rounded-2xl group hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-blue-600/20 rounded-xl flex items-center justify-center text-blue-400 text-2xl mb-6 group-hover:scale-110 transition">
                         <i class="fa-solid fa-pen-nib"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3">Graphic Design</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">รับออกแบบกราฟิก แบนเนอร์โฆษณา โลโก้ และภาพประกอบต่างๆ เพื่อสร้างภาพลักษณ์แบรนด์</p>
+                    <p class="text-gray-400 text-sm">ออกแบบโลโก้ แบนเนอร์โฆษณา นามบัตร สร้างภาพลักษณ์แบรนด์ให้จดจำ</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl group hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-green-600/20 rounded-xl flex items-center justify-center text-green-400 text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Maintenance</h3>
+                    <p class="text-gray-400 text-sm">ดูแลระบบเว็บไซต์ แก้ไขปัญหา อัพเดทข้อมูล ปรึกษาเทคนิคฟรี</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="portfolio" class="py-24 bg-black/40 border-t border-white/5">
+    <section id="portfolio" class="py-24 relative border-t border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16" data-aos="fade-right">
-                <div>
-                    <h2 class="text-4xl md:text-5xl font-bold mb-2">ผลงานล่าสุด</h2>
-                    <p class="text-gray-400">คลิกที่ไอคอนเพื่อดูเว็บไซต์จริง</p>
-                </div>
-            </div>
-
+            <h2 class="text-3xl md:text-4xl font-bold mb-12" data-aos="fade-right">ผลงานล่าสุด</h2>
+            
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                <a href="https://jpwpackaging.shop/" target="_blank" class="group relative rounded-xl overflow-hidden cursor-pointer block glass-card hover:bg-white/5 transition-all duration-300" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="h-64 flex items-center justify-center bg-white/5 group-hover:bg-pink-900/20 transition duration-500">
-                         <i class="fa-solid fa-laptop-code text-6xl text-gray-600 group-hover:text-pink-400 group-hover:scale-110 transition duration-500"></i>
+                <a href="https://jpwpackaging.shop/" target="_blank" class="block group relative overflow-hidden rounded-2xl aspect-video glass-card border-0" data-aos="zoom-in">
+                    <div class="absolute inset-0 bg-gradient-to-br from-gray-900 to-black group-hover:scale-110 transition duration-700"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i class="fa-solid fa-cart-shopping text-6xl text-white/10 group-hover:text-pink-500 transition duration-500 transform group-hover:-translate-y-2"></i>
                     </div>
-                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
-                        <h3 class="text-xl font-bold text-white">Web Application</h3>
-                        <p class="text-sm text-pink-400 mt-1">กดเพื่อเข้าชมเว็บไซต์ <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></p>
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                    
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <div class="text-xs text-pink-400 font-mono mb-1">E-COMMERCE</div>
+                        <div class="flex justify-between items-end">
+                            <h3 class="text-xl font-bold text-white group-hover:text-pink-400 transition">JPW Packaging</h3>
+                            <i class="fa-solid fa-arrow-right text-white opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition duration-300"></i>
+                        </div>
                     </div>
                 </a>
-
             </div>
         </div>
     </section>
 
-    <section id="contact" class="py-24 relative overflow-hidden">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600 rounded-full mix-blend-screen filter blur-[150px] opacity-20 pointer-events-none"></div>
-
-        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
-            <h2 class="text-3xl md:text-5xl font-bold mb-6" data-aos="fade-down">สนใจจ้างงาน / สอบถาม</h2>
-            <p class="text-gray-300 mb-12 text-lg">
-                เริ่มต้นโปรเจกต์ของคุณวันนี้ ราคาเป็นกันเอง คุยง่าย งานเสร็จไว<br>
-                <span class="text-purple-400 font-bold">Web เริ่มต้น 2,000.- | Graphic เริ่มต้น 300.-</span>
-            </p>
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-8">เริ่มโปรเจกต์ของคุณวันนี้</h2>
+            <p class="text-gray-400 mb-12">ปรึกษาฟรี ไม่มีค่าใช้จ่าย ยินดีให้บริการครับ</p>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-aos="fade-up">
-                <a href="https://www.facebook.com/panudej.mick" target="_blank" class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 social-btn hover:bg-blue-900/40 hover:border-blue-500 transition duration-300">
-                    <div class="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center text-3xl shadow-lg shadow-blue-600/40">
+                <a href="https://www.facebook.com/panudej.mick" target="_blank" class="glass-card p-6 rounded-2xl hover:bg-blue-900/20 hover:border-blue-500 transition group flex flex-col items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white text-xl shadow-lg">
                         <i class="fa-brands fa-facebook-f"></i>
                     </div>
-                    <div class="text-xl font-bold">Facebook</div>
+                    <div>
+                        <div class="font-bold">Facebook</div>
+                        <div class="text-xs text-gray-500">Panudej Mick</div>
+                    </div>
                 </a>
-
-                <a href="https://line.me/ti/p/gm2426" target="_blank" class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 social-btn hover:bg-green-900/40 hover:border-green-500 transition duration-300">
-                    <div class="w-16 h-16 rounded-full bg-green-500 flex items-center justify-center text-3xl shadow-lg shadow-green-500/40">
+                <a href="https://line.me/ti/p/gm2426" target="_blank" class="glass-card p-6 rounded-2xl hover:bg-green-900/20 hover:border-green-500 transition group flex flex-col items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white text-xl shadow-lg">
                         <i class="fa-brands fa-line"></i>
                     </div>
-                    <div class="text-xl font-bold">Line ID</div>
+                    <div>
+                        <div class="font-bold">Line ID</div>
+                        <div class="text-xs text-gray-500">gm2426</div>
+                    </div>
                 </a>
-
-                <a href="tel:0952850074" class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 social-btn hover:bg-purple-900/40 hover:border-purple-500 transition duration-300">
-                    <div class="w-16 h-16 rounded-full bg-purple-600 flex items-center justify-center text-2xl shadow-lg shadow-purple-600/40">
+                <a href="tel:0952850074" class="glass-card p-6 rounded-2xl hover:bg-purple-900/20 hover:border-purple-500 transition group flex flex-col items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-purple-600 flex items-center justify-center text-white text-xl shadow-lg">
                         <i class="fa-solid fa-phone"></i>
                     </div>
-                    <div class="text-xl font-bold">โทรศัพท์</div>
+                    <div>
+                        <div class="font-bold">Call Me</div>
+                        <div class="text-xs text-gray-500">095-285-0074</div>
+                    </div>
                 </a>
             </div>
         </div>
     </section>
 
-    <footer class="bg-black py-10 border-t border-white/10 text-center text-gray-600 text-sm">
-        <p>&copy; 2025 EXDEV. Panudej Mick</p>
+    <footer class="py-8 text-center text-gray-600 text-sm border-t border-white/5 bg-black">
+        &copy; 2025 EXDEV. All rights reserved.
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ once: true, offset: 100, duration: 800 });
+        AOS.init({ once: true, offset: 50, duration: 800 });
+        
+        // Navbar Effect
         window.addEventListener('scroll', function() {
             const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('bg-black/80', 'shadow-lg');
-                navbar.classList.remove('bg-black/50');
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-black/90', 'shadow-lg');
+                navbar.classList.remove('bg-black/70');
             } else {
-                navbar.classList.remove('bg-black/80', 'shadow-lg');
-                navbar.classList.add('bg-black/50');
+                navbar.classList.remove('bg-black/90', 'shadow-lg');
+                navbar.classList.add('bg-black/70');
             }
         });
+
+        // Spotlight (Desktop)
+        const spotlight = document.getElementById('spotlight');
+        if(window.matchMedia("(min-width: 768px)").matches){
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX;
+                const y = e.clientY;
+                spotlight.style.left = x + 'px';
+                spotlight.style.top = y + 'px';
+            });
+        }
+
+        // Typewriter
+        const words = ["Code", "Design", "Creativity"];
+        let i = 0;
+        let timer;
+        function typeWriter() {
+            const element = document.getElementById("typewriter");
+            const word = words[i];
+            let currentText = element.innerText;
+            if (currentText.length < word.length) {
+                element.innerText = word.substring(0, currentText.length + 1);
+                timer = setTimeout(typeWriter, 150);
+            } else {
+                setTimeout(eraseWriter, 2000);
+            }
+        }
+        function eraseWriter() {
+            const element = document.getElementById("typewriter");
+            let currentText = element.innerText;
+            if (currentText.length > 0) {
+                element.innerText = currentText.substring(0, currentText.length - 1);
+                timer = setTimeout(eraseWriter, 100);
+            } else {
+                i = (i + 1) % words.length;
+                setTimeout(typeWriter, 500);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => { typeWriter(); });
+
+        // 3D Tilt for Card (Desktop)
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        if(window.matchMedia("(min-width: 1024px)").matches) {
+            tiltCards.forEach(card => {
+                card.closest('.perspective-1000').addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rotateX = ((y - rect.height/2) / rect.height) * -20;
+                    const rotateY = ((x - rect.width/2) / rect.width) * 20;
+                    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+                card.closest('.perspective-1000').addEventListener('mouseleave', () => {
+                    card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+                });
+            });
+        }
     </script>
 </body>
 </html>
